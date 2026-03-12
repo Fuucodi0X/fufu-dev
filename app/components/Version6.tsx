@@ -1,0 +1,112 @@
+import { portfolioData } from "../data";
+
+export default function Version6() {
+  return (
+    <div className="min-h-screen bg-[#fafafa] text-zinc-900 font-sans selection:bg-black selection:text-white pb-24 md:pb-0">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+        
+        {/* Static Left Side (Swiss Grid style) */}
+        <header className="lg:col-span-3 lg:sticky lg:top-0 lg:h-screen p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200/60 bg-[#fafafa] z-10 overflow-y-auto custom-scrollbar">
+          <div className="mb-12 lg:mb-0">
+            <h1 className="text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tighter uppercase leading-[0.9] mb-6 break-words relative -left-1">
+              {portfolioData.name.split(" ").map((n, i) => <span key={i} className="block">{n}</span>)}
+            </h1>
+            <p className="text-base font-medium border-t-4 border-zinc-900 pt-4 mt-6 inline-block w-full">
+              {portfolioData.role} <br/>
+              <span className="text-zinc-500 font-normal">{portfolioData.location}</span>
+            </p>
+
+
+            <div className="mt-12">
+              <h2 className="uppercase font-bold tracking-[0.2em] text-xs mb-4 text-zinc-400 border-b border-zinc-200 pb-2">
+                Tech Stack
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {portfolioData.skills.map((skill, i) => (
+                  <li key={i} className="text-xs font-semibold uppercase tracking-wider bg-zinc-100 text-zinc-600 px-3 py-1.5 rounded">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="pb-8 lg:pb-0">
+            <h2 className="uppercase font-bold tracking-[0.2em] text-xs mb-4 text-zinc-400">
+              Connect
+            </h2>
+            <ul className="flex flex-wrap lg:flex-col gap-4 uppercase text-sm font-semibold tracking-wider">
+              {portfolioData.socials?.map((social, i) => (
+                <li key={i} className="w-fit">
+                  <a href={social.url} className="hover:text-zinc-500 pb-1 border-b-2 border-transparent hover:border-zinc-500 transition-all">
+                    {social.name}
+                  </a>
+                </li>
+              ))}
+              <li className="w-fit">
+                <a href={`mailto:${portfolioData.email}`} className="hover:text-zinc-500 pb-1 border-b-2 border-transparent hover:border-zinc-500 transition-all">
+                  Email
+                </a>
+              </li>
+            </ul>
+          </div>
+        </header>
+
+        {/* Scrollable Right Side (Timeline style) */}
+        <main className="lg:col-span-9 bg-[#fafafa] relative">
+          
+          <section className="sticky top-0 z-20 bg-[#fafafa]/90 backdrop-blur-md px-8 py-8 md:px-16 md:py-10 lg:px-24 lg:py-12 border-b border-stone-200/60 max-w-full">
+            <p className="text-xl md:text-2xl font-light leading-relaxed tracking-tight text-zinc-800 max-w-4xl lg:-ml-1">
+              {portfolioData.about}
+            </p>
+          </section>
+
+          <div className="p-8 md:p-16 lg:px-24 lg:py-16">
+            <section className="mb-24">
+            <h2 className="uppercase font-bold tracking-[0.2em] text-xs mb-12 border-b border-zinc-200 pb-4 text-zinc-400">
+              Experience
+            </h2>
+            <div className="relative isolate font-serif">
+              {/* Vertical line layout adapted from timeline */}
+              <div className="absolute left-4 md:left-[8.5rem] top-2 bottom-2 w-px bg-gradient-to-b from-stone-200 via-stone-300 to-stone-200 -z-10 hidden sm:block"></div>
+
+              <div className="space-y-16 md:space-y-24">
+                {portfolioData.experience.map((exp, i) => (
+                  <div key={i} className="relative flex flex-col sm:flex-row gap-6 md:gap-12 pl-12 sm:pl-0 group">
+                    {/* Mobile Timeline line */}
+                    <div className="absolute left-4 top-2 bottom-[-4rem] w-px bg-stone-200 -z-10 sm:hidden"></div>
+                    {/* Node */}
+                    <div className="absolute left-[0.6rem] sm:left-[8.15rem] top-2 w-3 h-3 bg-stone-300 group-hover:bg-stone-800 transition-colors duration-500 rounded-full ring-8 ring-[#fafafa]"></div>
+                    
+                    <div className="sm:w-28 pt-1 sm:text-right shrink-0">
+                      <time className="text-xs font-bold uppercase tracking-widest text-stone-400 font-sans block border-b border-stone-200/50 pb-2 sm:border-0 sm:pb-0">
+                        {exp.period.split(" - ")[0]}
+                        <br className="hidden sm:block"/>
+                        <span className="sm:hidden"> - </span>
+                        <span className="hidden sm:inline">↓</span>
+                        <br className="hidden sm:block"/>
+                        {exp.period.split(" - ")[1]}
+                      </time>
+                    </div>
+                    
+                    <div className="flex-1">
+                      <h3 className="font-bold text-2xl md:text-3xl text-stone-900 mb-2">{exp.company}</h3>
+                      <p className="text-lg text-stone-600 font-medium font-sans">{exp.role}</p>
+                      <div className="mt-4 flex gap-2">
+                        <p className="inline-block text-xs font-sans tracking-wider uppercase bg-white text-stone-500 px-3 py-1 rounded-full shadow-sm border border-stone-100">
+                          {exp.type}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  );
+}
