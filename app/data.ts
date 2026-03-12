@@ -35,7 +35,7 @@ export const portfolioData: PortfolioData = {
   about: "I build robust backends and dynamic frontends. Experienced in microservices architecture, secure database deployments, and optimizing scalable systems.",
   skills: [
     "Go (Golang)",
-    "Spring Boot",
+    "GraphQL",
     "Next.js (React)",
     "TypeScript",
     "Tailwind CSS",
