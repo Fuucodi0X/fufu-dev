@@ -44,8 +44,8 @@ export default function Version6() {
                 </li>
               ))}
               <li className="w-fit">
-                <a href={`mailto:${portfolioData.email}`} className="hover:text-zinc-500 dark:hover:text-zinc-400 pb-1 border-b-2 border-transparent hover:border-zinc-500 dark:hover:border-zinc-400 transition-all">
-                  Email
+                <a href={`mailto:${portfolioData.email}`} className="hover:text-zinc-500 dark:hover:text-zinc-400 pb-1 border-b-2 border-transparent hover:border-zinc-500 dark:hover:border-zinc-400 transition-all lowercase tracking-normal">
+                  {portfolioData.email}
                 </a>
               </li>
             </ul>
@@ -55,7 +55,7 @@ export default function Version6() {
         {/* Scrollable Right Side (Timeline style) */}
         <main className="lg:col-span-9 bg-[#fafafa] dark:bg-[#0a0a0a] relative transition-colors duration-300">
           
-          <section className="sticky top-0 z-20 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md px-8 py-8 md:px-16 md:py-10 lg:px-24 lg:py-12 border-b border-stone-200/60 dark:border-stone-800/60 max-w-full transition-colors duration-300">
+          <section className="lg:sticky top-0 z-20 bg-[#fafafa]/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md px-8 py-8 md:px-16 md:py-10 lg:px-24 lg:py-12 border-b border-stone-200/60 dark:border-stone-800/60 max-w-full transition-colors duration-300">
             <p className="text-xl md:text-2xl font-light leading-relaxed tracking-tight text-zinc-800 dark:text-zinc-200 max-w-4xl lg:-ml-1">
               {portfolioData.about}
             </p>
