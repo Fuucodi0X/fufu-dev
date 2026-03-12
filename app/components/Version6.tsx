@@ -31,7 +31,7 @@ export default function Version6() {
             </div>
           </div>
 
-          <div className="pb-8 lg:pb-0">
+          <div className="hidden lg:block pb-8 lg:pb-0">
             <h2 className="uppercase font-bold tracking-[0.2em] text-xs mb-4 text-zinc-400 dark:text-zinc-500 transition-colors duration-300">
               Connect
             </h2>
@@ -103,6 +103,28 @@ export default function Version6() {
               </div>
             </div>
           </section>
+
+          {/* Mobile Connect Footer */}
+          <section className="lg:hidden border-t border-stone-200/60 dark:border-stone-800/60 pt-8 mt-12 mb-4">
+            <h2 className="uppercase font-bold tracking-[0.2em] text-xs mb-4 text-zinc-400 dark:text-zinc-500 transition-colors duration-300">
+              Connect
+            </h2>
+            <ul className="flex flex-col gap-4 uppercase text-sm font-semibold tracking-wider">
+              {portfolioData.socials?.map((social, i) => (
+                <li key={i} className="w-fit">
+                  <a href={social.url} className="hover:text-zinc-500 dark:hover:text-zinc-400 pb-1 border-b-2 border-transparent hover:border-zinc-500 dark:hover:border-zinc-400 transition-all">
+                    {social.name}
+                  </a>
+                </li>
+              ))}
+              <li className="w-fit">
+                <a href={`mailto:${portfolioData.email}`} className="hover:text-zinc-500 dark:hover:text-zinc-400 pb-1 border-b-2 border-transparent hover:border-zinc-500 dark:hover:border-zinc-400 transition-all lowercase tracking-normal">
+                  {portfolioData.email}
+                </a>
+              </li>
+            </ul>
+          </section>
+
           </div>
 
         </main>
