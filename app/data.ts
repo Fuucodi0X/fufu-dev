@@ -36,17 +36,17 @@ export const portfolioData: PortfolioData = {
   skills: [
     "Go (Golang)",
     "Spring Boot",
-    "Next.js",
+    "Next.js (React)",
     "TypeScript",
     "Tailwind CSS",
     "PostgreSQL",
-    "RabbitMQ",
+    "Oracle",
     "Vue.js (Nuxt)"
   ],
   socials: [
-    { name: "GitHub", url: "https://github.com" },
-    { name: "LinkedIn", url: "https://linkedin.com" },
-    { name: "Phone", url: "tel:+251938045797" }
+    { name: "GitHub", url: "https://github.com/Fuucodi0X" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/fuad-akmel-2b6a05224" },
+    { name: "Telegram", url: "https://t.me/fufu_ak47" }
   ],
   experience: [
     {
