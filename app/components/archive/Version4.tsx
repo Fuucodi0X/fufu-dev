@@ -1,4 +1,4 @@
-import { portfolioData } from "../data";
+import { portfolioData } from "../../data";
 
 export default function Version4() {
   return (
@@ -30,6 +30,7 @@ export default function Version4() {
                   <span className="text-sm text-[#666] font-mono whitespace-nowrap">{exp.period}</span>
                 </div>
                 <p className="text-lg md:text-xl text-[#888] font-light">{exp.company}</p>
+                <p className="text-sm font-mono mt-1 text-[#555]">{exp.type} • {exp.location.type} • {exp.location.city}</p>
               </div>
             ))}
           </div>

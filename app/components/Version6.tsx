@@ -94,7 +94,7 @@ export default function Version6() {
                       <p className="text-lg text-stone-600 dark:text-stone-400 font-medium font-sans transition-colors duration-300">{exp.role}</p>
                       <div className="mt-4 flex gap-2">
                         <p className="inline-block text-xs font-sans tracking-wider uppercase bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400 px-3 py-1 rounded-full shadow-sm border border-stone-100 dark:border-stone-800 transition-colors duration-300">
-                          {exp.type}
+                          {exp.type} • {exp.location.type} • {exp.location.city}
                         </p>
                       </div>
                     </div>

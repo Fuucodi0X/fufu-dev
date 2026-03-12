@@ -1,4 +1,4 @@
-import { portfolioData } from "../data";
+import { portfolioData } from "../../data";
 
 export default function Version5() {
   return (
@@ -41,7 +41,7 @@ export default function Version5() {
                   <h3 className="font-bold text-2xl md:text-3xl text-stone-900 mb-2">{exp.company}</h3>
                   <p className="text-lg text-stone-600 font-medium font-sans">{exp.role}</p>
                   <p className="inline-block mt-3 text-xs font-sans tracking-wider uppercase bg-stone-100 text-stone-500 px-3 py-1 rounded-full">
-                    {exp.type}
+                    {exp.type} • {exp.location.type} • {exp.location.city}
                   </p>
                 </div>
               </div>

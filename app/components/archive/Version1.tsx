@@ -1,4 +1,4 @@
-import { portfolioData } from "../data";
+import { portfolioData } from "../../data";
 
 export default function Version1() {
   return (
@@ -21,7 +21,7 @@ export default function Version1() {
               <li key={i} className="flex flex-col md:flex-row md:justify-between md:items-baseline">
                 <div>
                   <div className="text-lg font-semibold text-green-400">./{exp.role.toLowerCase().replace(/ /g, '-')}</div>
-                  <div className="text-sm text-green-500/60 mt-1">@ {exp.company}</div>
+                  <div className="text-sm text-green-500/60 mt-1">@ {exp.company} [{exp.type}, {exp.location.type}, {exp.location.city}]</div>
                 </div>
                 <div className="text-sm font-mono text-green-500/40 mt-1 md:mt-0">{exp.period}</div>
               </li>

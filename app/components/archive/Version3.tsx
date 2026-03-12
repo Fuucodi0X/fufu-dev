@@ -1,4 +1,4 @@
-import { portfolioData } from "../data";
+import { portfolioData } from "../../data";
 
 export default function Version3() {
   return (
@@ -41,7 +41,7 @@ export default function Version3() {
                   <span className="text-zinc-500 font-medium">{exp.company}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">{exp.type}</span>
+                  <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">{exp.type} • {exp.location.type} • {exp.location.city}</span>
                   <div className="text-zinc-600 bg-white font-mono text-sm px-3 py-1.5 rounded-lg shadow-sm">
                     {exp.period.split(" ")[0]} - {exp.period.split(" ")[2]}
                   </div>
